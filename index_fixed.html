@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111019"><title>Тихая читальня</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#111019;--panel:#1b1924;--panel2:#262331;--text:#f4f0f8;--muted:#aaa3b5;--line:#353141;--accent:#c7a8ff;--size:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);position:sticky;top:0;background:#111019ed;backdrop-filter:blur(14px);z-index:4}.brand{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.5px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#e1d0ff,#8a69bc);display:grid;place-items:center;color:#241a32;font-size:21px}
+main{max-width:1100px;margin:auto;padding:45px 22px 80px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 15px;font-size:13px;font-weight:600}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#241a32}
+.hero{padding:35px 0 42px}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700}.hero h1{font:600 clamp(39px,6vw,65px)/1.08 'Playfair Display',serif;margin:15px 0}.hero p{color:var(--muted);line-height:1.8;max-width:570px}
+.section{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:15px 0 18px}.section h2{font:600 26px 'Playfair Display',serif;margin:0}.search{width:min(330px,52%);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 14px;color:var(--text);outline:none}.search:focus{border-color:var(--accent)}
+.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:17px}.book{border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}.book:hover{transform:translateY(-3px);border-color:#8870a8}.cover{height:175px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#59456e,#242031);position:relative}.cover:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;right:-30px;top:-50px}.cover small{font-size:10px;letter-spacing:2px;color:#ffffffa8}.cover strong{font:600 25px 'Playfair Display',serif;margin-top:8px;z-index:1}.info{padding:16px}.info p{font-size:13px;line-height:1.6;color:var(--muted);min-height:38px;margin:0 0 13px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}.empty{border:1px dashed #5a5068;border-radius:17px;padding:38px 20px;text-align:center;color:var(--muted);line-height:1.8}.empty .symbol{font-size:35px;color:var(--accent);margin-bottom:10px}.status{color:var(--muted);font-size:12px;margin:0 0 15px}.hidden{display:none!important}
+.reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.back{border:0;background:none;color:var(--muted);padding:8px 0}.tools{display:flex;gap:7px}.tools .btn{padding:8px 11px}.reader-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:42px}.toc{align-self:start;position:sticky;top:95px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.toc h3{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin:2px 8px 12px}.toc-list{display:grid;gap:4px}.toc button{border:0;background:none;text-align:left;color:var(--muted);padding:10px;border-radius:8px;font-size:13px}.toc button.active,.toc button:hover{background:var(--panel2);color:var(--text)}.toc button.active{border-left:2px solid var(--accent)}
+.story{max-width:760px;margin:auto;width:100%}.kicker{color:var(--accent);font-size:10px;letter-spacing:2px}.story h1{font:600 clamp(32px,5vw,47px)/1.15 'Playfair Display',serif;margin:12px 0}.desc{color:var(--muted);font-size:13px;padding-bottom:22px;border-bottom:1px solid var(--line)}.chapter-title{font:600 29px 'Playfair Display',serif;margin:32px 0 24px}.prose{font-family:Georgia,serif;font-size:var(--size);line-height:1.95;color:#e9e2ef;white-space:pre-wrap;overflow-wrap:anywhere}.nav-chapters{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:40px}
+footer{text-align:center;color:#777183;font-size:11px;padding:25px}body.light{--bg:#f6f2f8;--panel:#fff;--panel2:#eee8f3;--text:#292331;--muted:#756d7d;--line:#e4ddea}body.light header{background:#f6f2f8ed}body.light .prose{color:#393140}
+@media(max-width:700px){header{height:62px;padding:0 15px}main{padding:28px 16px 60px}.hero{padding:20px 0 30px}.section{align-items:flex-start;flex-direction:column}.search{width:100%}.reader-grid{grid-template-columns:1fr;gap:18px}.toc{position:static}.toc-list{display:flex;overflow-x:auto}.toc button{white-space:nowrap}.reader-top{align-items:flex-start;flex-direction:column}.prose{font-size:calc(var(--size) - 1px)}}
+</style></head><body>
+<header><div class="brand"><div class="logo">✦</div><span>ТИХАЯ ЧИТАЛЬНЯ</span></div><button class="btn" id="themeBtn">☼</button></header>
+<main><section id="home">
+<div class="hero"><div class="eyebrow">ТВОЁ МЕСТО ДЛЯ ИСТОРИЙ</div><h1>Погрузись<br>в другую историю.</h1><p>Библиотека новелл и фанфиков. Найди историю по названию, открой её и читай в своём темпе.</p></div>
+<div class="section"><h2>Библиотека</h2><input class="search" id="search" type="search" placeholder="⌕  Поиск по названию..."></div>
+<div class="status" id="status">Загружаем истории из библиотеки…</div><div class="library" id="library"></div>
+<div class="empty hidden" id="empty"><div class="symbol">✧</div><b style="color:var(--text)">Историй пока нет</b><br>Новые новеллы появятся здесь, когда файлы будут добавлены в GitHub.</div><div class="empty hidden" id="noResults">По этому названию ничего не найдено.</div>
+</section>
+<section id="reader" class="hidden"><div class="reader-top"><button class="back" id="back">← Библиотека</button><div class="tools"><button class="btn" id="minus">A−</button><button class="btn" id="plus">A＋</button><button class="btn" id="readerTheme">☼</button></div></div>
+<div class="reader-grid"><aside class="toc"><h3>СОДЕРЖАНИЕ</h3><div class="toc-list" id="toc"></div></aside><article class="story"><div class="kicker">СЕЙЧАС ЧИТАЕШЬ</div><h1 id="bookTitle"></h1><div class="desc" id="bookDesc"></div><h2 class="chapter-title" id="chapterTitle"></h2><div class="prose" id="chapterText"></div><div class="nav-chapters"><button class="btn" id="prev">← Предыдущая</button><button class="btn primary" id="next">Следующая →</button></div></article></div></section>
+</main><footer>ТИХАЯ ЧИТАЛЬНЯ · ТВОИ ИСТОРИИ, ТВОЙ ТЕМП</footer>
+<script>
+// НАСТРОЙКИ GITHUB. Истории можно хранить в корне репозитория или в папке stories.
+const GITHUB_OWNER="davidromanenko096-rgb";
+const GITHUB_REPO="My-Blackjack-";
+const GITHUB_BRANCH="main";
+const STORIES_FOLDER=""; // Пусто = корень. Для папки укажи "stories".
+const API_BASE=`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${STORIES_FOLDER}?ref=${GITHUB_BRANCH}`;
+const $=id=>document.getElementById(id);
+let books=[],active=null,chapter=0,font=19;
+function setStatus(s){$("status").textContent=s}
+function filenameTitle(n){return n.replace(/\.txt\d*$/i,"").replace(/^txt(\d+)$/i,"История $1").replace(/[-_]/g," ").replace(/\s+/g," ").trim()||"Без названия"}
+function parseStory(raw){
+ let title="",description="";
+ const lines=raw.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").split("\n");
+
+ // Optional metadata at the beginning of a TXT file.
+ while(lines.length && /^(TITLE|DESCRIPTION)\s*:/i.test(lines[0].trim())){
+  const m=lines.shift().trim().match(/^(TITLE|DESCRIPTION)\s*:\s*(.*)$/i);
+  if(m[1].toUpperCase()==="TITLE") title=m[2].trim();
+  else description=m[2].trim();
+ }
+ while(lines.length && !lines[0].trim()) lines.shift();
+
+ // Accept headings such as "Глава 4. Название", "Глава 4 — Название",
+ // "Глава IV. Название", "Chapter 5" and "Часть 2".
+ const heading=/^\s*(?:глава|часть|chapter)\s*(?:№\s*)?(?:\d+|[IVXLCDM]+)\b\s*[.．:：—–-]?\s*.*$/i;
+ const firstHeading=lines.findIndex(line=>heading.test(line.trim()));
+ if(firstHeading===-1){
+  const body=lines.join("\n").trim();
+  return {title,description,chapters:[{title:"Полный текст",text:body}]};
+ }
+
+ // Ignore any title/intro text before the first chapter heading.
+ const chapters=[];
+ let currentTitle="", body=[];
+ for(let i=firstHeading;i<lines.length;i++){
+  const line=lines[i].trim();
+  if(heading.test(line)){
+   if(currentTitle) chapters.push({title:currentTitle,text:body.join("\n").trim()});
+   currentTitle=line;
+   body=[];
+  }else{
+   body.push(lines[i]);
+  }
+ }
+ if(currentTitle) chapters.push({title:currentTitle,text:body.join("\n").trim()});
+ return {title,description,chapters};
+}
+async function loadLibrary(){
+ setStatus("Загружаем истории из GitHub…");
+ try{
+  const res=await fetch(API_BASE,{headers:{"Accept":"application/vnd.github+json"}});
+  if(!res.ok)throw Error(res.status===404?"Не найден репозиторий или папка. Проверь настройки GitHub в index.html.":res.status===403?"GitHub временно ограничил запросы. Попробуй позже.":"Ошибка GitHub: "+res.status);
+  const items=await res.json();
+  const files=items.filter(x=>x.type==="file"&&/\.txt\d*$|^txt\d+$/i.test(x.name));
+  books=await Promise.all(files.map(async f=>{
+   const r=await fetch(f.download_url);if(!r.ok)throw Error("Не удалось загрузить "+f.name);
+   const parsed=parseStory(await r.text());
+   return {id:f.path,title:parsed.title||filenameTitle(f.name),description:parsed.description,chapters:parsed.chapters};
+  }));
+  books.sort((a,b)=>a.title.localeCompare(b.title,"ru"));
+  setStatus(books.length?"Найдено историй: "+books.length:"");
+  renderBooks();
+  if(!books.length)$("empty").classList.remove("hidden");
+ }catch(e){setStatus("Не удалось загрузить библиотеку: "+e.message);$("empty").classList.remove("hidden")}
+}
+function renderBooks(){
+ const q=$("search").value.trim().toLocaleLowerCase("ru"),filtered=books.filter(b=>b.title.toLocaleLowerCase("ru").includes(q));
+ $("library").innerHTML="";$("noResults").classList.toggle("hidden",!(books.length&&filtered.length===0));
+ filtered.forEach((b,i)=>{
+  const card=document.createElement("div");card.className="book";
+  const cover=document.createElement("div");cover.className="cover";cover.style.background=["linear-gradient(145deg,#59456e,#242031)","linear-gradient(145deg,#37545b,#1d2c32)","linear-gradient(145deg,#76514e,#302126)"][i%3];
+  const small=document.createElement("small");small.textContent="НОВЕЛЛА · "+b.chapters.length+" ГЛАВ";
+  const name=document.createElement("strong");name.textContent=b.title;cover.append(small,name);
+  const info=document.createElement("div");info.className="info";const desc=document.createElement("p");desc.textContent=b.description||"Открыть историю и начать чтение.";
+  const meta=document.createElement("div");meta.className="meta";meta.innerHTML="<span>Читать историю</span><span>"+b.chapters.length+" глав</span>";info.append(desc,meta);card.append(cover,info);card.onclick=()=>openBook(b);$("library").append(card);
+ });
+}
+function openBook(b){active=b;chapter=0;$("home").classList.add("hidden");$("reader").classList.remove("hidden");showChapter();window.scrollTo(0,0)}
+function showChapter(){
+ const b=active,c=b.chapters[chapter];$("bookTitle").textContent=b.title;$("bookDesc").textContent=b.description||" ";$("chapterTitle").textContent=c.title;$("chapterText").textContent=c.text;
+ $("toc").innerHTML="";b.chapters.forEach((item,i)=>{const btn=document.createElement("button");btn.textContent=item.title;btn.className=i===chapter?"active":"";btn.onclick=()=>{chapter=i;showChapter();window.scrollTo(0,0)};$("toc").append(btn)});
+ $("prev").disabled=chapter===0;$("next").disabled=chapter===b.chapters.length-1;$("prev").style.opacity=chapter===0?".35":"1";$("next").style.opacity=chapter===b.chapters.length-1?".35":"1";
+}
+$("search").addEventListener("input",renderBooks);
+$("back").onclick=()=>{$("reader").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo(0,0)};
+$("prev").onclick=()=>{if(chapter>0){chapter--;showChapter();window.scrollTo(0,0)}};
+$("next").onclick=()=>{if(chapter<active.chapters.length-1){chapter++;showChapter();window.scrollTo(0,0)}};
+$("minus").onclick=()=>{font=Math.max(15,font-1);document.documentElement.style.setProperty("--size",font+"px")};
+$("plus").onclick=()=>{font=Math.min(29,font+1);document.documentElement.style.setProperty("--size",font+"px")};
+function theme(){document.body.classList.toggle("light");localStorage.setItem("quietReaderLight",document.body.classList.contains("light"))}
+$("themeBtn").onclick=$("readerTheme").onclick=theme;if(localStorage.getItem("quietReaderLight")==="true")document.body.classList.add("light");
+loadLibrary();
+</script></body></html>

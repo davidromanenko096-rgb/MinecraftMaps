@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111019">
+<title>Тихая читальня</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#111019;--panel:#1b1924;--panel2:#262331;--text:#f4f0f8;--muted:#aaa3b5;--line:#353141;--accent:#c7a8ff;--size:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);position:sticky;top:0;background:#111019ed;backdrop-filter:blur(14px);z-index:4}
+.brand{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.5px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#e1d0ff,#8a69bc);display:grid;place-items:center;color:#241a32;font-size:21px}
+main{max-width:1100px;margin:auto;padding:45px 22px 80px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 15px;font-size:13px;font-weight:600}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#241a32}.ghost{background:transparent}
+.hero{padding:35px 0 42px}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700}.hero h1{font:600 clamp(39px,6vw,65px)/1.08 'Playfair Display',serif;margin:15px 0}.hero p{color:var(--muted);line-height:1.8;max-width:570px}.section{display:flex;justify-content:space-between;align-items:center;margin:15px 0 18px}.section h2{font:600 26px 'Playfair Display',serif;margin:0}
+.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:17px}.book{border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}.book:hover{transform:translateY(-3px);border-color:#8870a8}.cover{height:175px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#59456e,#242031);position:relative}.cover:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;right:-30px;top:-50px}.cover small{font-size:10px;letter-spacing:2px;color:#ffffffa8}.cover strong{font:600 25px 'Playfair Display',serif;margin-top:8px;z-index:1}.info{padding:16px}.info p{font-size:13px;line-height:1.6;color:var(--muted);min-height:38px;margin:0 0 13px}.progress{height:4px;background:#393443;border-radius:5px;overflow:hidden}.progress span{height:100%;display:block;background:var(--accent)}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}
+.empty{border:1px dashed #5a5068;border-radius:17px;padding:38px 20px;text-align:center;color:var(--muted);line-height:1.8}.empty .symbol{font-size:35px;color:var(--accent);margin-bottom:10px}
+.hidden{display:none!important}.reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.back{border:0;background:none;color:var(--muted);padding:8px 0}.tools{display:flex;gap:7px}.tools .btn{padding:8px 11px}
+.reader-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:42px}.toc{align-self:start;position:sticky;top:95px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.toc h3{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin:2px 8px 12px}.toc-list{display:grid;gap:4px}.toc button{border:0;background:none;text-align:left;color:var(--muted);padding:10px;border-radius:8px;font-size:13px}.toc button.active,.toc button:hover{background:var(--panel2);color:var(--text)}.toc button.active{border-left:2px solid var(--accent)}
+.story{max-width:760px;margin:auto;width:100%}.kicker{color:var(--accent);font-size:10px;letter-spacing:2px}.story h1{font:600 clamp(32px,5vw,47px)/1.15 'Playfair Display',serif;margin:12px 0}.desc{color:var(--muted);font-size:13px;padding-bottom:22px;border-bottom:1px solid var(--line)}.chapter-title{font:600 29px 'Playfair Display',serif;margin:32px 0 24px}.prose{font-family:Georgia,serif;font-size:var(--size);line-height:1.95;color:#e9e2ef;white-space:pre-wrap;overflow-wrap:anywhere}.nav-chapters{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:40px}
+.modal-bg{position:fixed;inset:0;background:#000a;z-index:8;display:grid;place-items:center;padding:16px}.modal{width:min(510px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.modal h2{font:600 27px 'Playfair Display',serif;margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.6}.modal label{font-size:12px;color:var(--muted)}.field{width:100%;margin:7px 0 13px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text)}.drop{padding:18px;border:1px dashed #716085;border-radius:12px;margin:12px 0;text-align:center}.drop input{max-width:100%;margin-top:10px;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.hint{font-size:11px!important}
+footer{text-align:center;color:#777183;font-size:11px;padding:25px}
+body.light{--bg:#f6f2f8;--panel:#fff;--panel2:#eee8f3;--text:#292331;--muted:#756d7d;--line:#e4ddea}body.light header{background:#f6f2f8ed}body.light .prose{color:#393140}
+@media(max-width:700px){header{height:62px;padding:0 15px}main{padding:28px 16px 60px}.hero{padding:20px 0 30px}.reader-grid{grid-template-columns:1fr;gap:18px}.toc{position:static}.toc-list{display:flex;overflow-x:auto}.toc button{white-space:nowrap}.reader-top{align-items:flex-start;flex-direction:column}.prose{font-size:calc(var(--size) - 1px)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><span>ТИХАЯ ЧИТАЛЬНЯ</span></div><div style="display:flex;gap:8px"><button class="btn ghost" id="themeBtn">☼</button><button class="btn primary" id="addBtn">＋ Добавить историю</button></div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">ТВОЁ МЕСТО ДЛЯ ИСТОРИЙ</div><h1>Погрузись<br>в другую историю.</h1><p>Твоя личная библиотека новелл и фанфиков. Загружай текст, переключай главы и продолжай чтение с того места, где остановился.</p><button class="btn primary" id="heroAdd">＋ Добавить первую историю</button></div>
+ <div class="section"><h2>Моя библиотека</h2><span id="count" style="color:var(--muted);font-size:12px"></span></div>
+ <div class="library" id="library"></div>
+ <div class="empty" id="empty"><div class="symbol">✧</div><b style="color:var(--text)">Твоя библиотека пока пуста</b><br>Загрузи TXT-файл или вставь текст — здесь появится обложка истории, а внутри будут отдельные главы.</div>
+</section>
+<section id="reader" class="hidden">
+ <div class="reader-top"><button class="back" id="back">← Моя библиотека</button><div class="tools"><button class="btn" id="minus">A−</button><button class="btn" id="plus">A＋</button><button class="btn" id="readerTheme">☼</button></div></div>
+ <div class="reader-grid"><aside class="toc"><h3>СОДЕРЖАНИЕ</h3><div class="toc-list" id="toc"></div></aside><article class="story"><div class="kicker">СЕЙЧАС ЧИТАЕШЬ</div><h1 id="bookTitle"></h1><div class="desc" id="bookDesc"></div><h2 class="chapter-title" id="chapterTitle"></h2><div class="prose" id="chapterText"></div><div class="nav-chapters"><button class="btn" id="prev">← Предыдущая</button><button class="btn primary" id="next">Следующая →</button></div></article></div>
+</section>
+</main><footer>ТИХАЯ ЧИТАЛЬНЯ · ТВОИ ИСТОРИИ, ТВОЙ ТЕМП</footer>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Добавить историю</h2><p>Выбери текстовый файл .txt или вставь текст вручную. Строки с названиями «Глава 1», «Глава 2» и т. п. автоматически станут отдельными главами.</p>
+<label>Название</label><input class="field" id="title" placeholder="Название новеллы">
+<label>Описание (необязательно)</label><input class="field" id="description" placeholder="Краткое описание">
+<div class="drop"><b>Загрузить текстовый файл</b><br><input type="file" id="file" accept=".txt,.md,text/plain,text/markdown"></div>
+<label>Или вставь текст</label><textarea class="field" id="text" rows="5" placeholder="Вставь сюда весь текст новеллы..."></textarea>
+<p class="hint">Если в файле нет заголовков глав, весь текст будет одной главой. Разделитель главы должен начинаться с новой строки.</p>
+<div class="modal-actions"><button class="btn" id="cancel">Отмена</button><button class="btn primary" id="save">Создать страницы</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='quiet-reading-library-v2';
+let books=[];try{books=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){books=[]}
+let active=null,chapter=0,font=19;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){alert('Текст слишком большой для сохранения в браузере. Попробуй загрузить файл меньшего размера.')}} 
+function render(){
+ $('library').innerHTML='';$('count').textContent=books.length?books.length+' историй':'';
+ $('empty').classList.toggle('hidden',books.length>0);
+ books.forEach((b,i)=>{
+  const card=document.createElement('div');card.className='book';
+  const cover=document.createElement('div');cover.className='cover';cover.style.background=['linear-gradient(145deg,#59456e,#242031)','linear-gradient(145deg,#37545b,#1d2c32)','linear-gradient(145deg,#76514e,#302126)'][i%3];
+  const small=document.createElement('small');small.textContent='НОВЕЛЛА · '+b.chapters.length+' ГЛАВ';
+  const name=document.createElement('strong');name.textContent=b.title;cover.append(small,name);
+  const info=document.createElement('div');info.className='info';
+  const desc=document.createElement('p');desc.textContent=b.description||'Открыть историю и продолжить чтение.';
+  const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('span');fill.style.width=((Math.min(b.progress||0,b.chapters.length-1)+1)/b.chapters.length*100)+'%';bar.append(fill);
+  const meta=document.createElement('div');meta.className='meta';const left=document.createElement('span');left.textContent='Продолжить чтение';const right=document.createElement('span');right.textContent=(Math.min((b.progress||0)+1,b.chapters.length))+'/'+b.chapters.length;meta.append(left,right);
+  info.append(desc,bar,meta);card.append(cover,info);
+  card.onclick=()=>openBook(b.id);
+  card.oncontextmenu=e=>{e.preventDefault();if(confirm('Удалить историю «'+b.title+'»?')){books=books.filter(x=>x.id!==b.id);persist();render()}};
+  $('library').append(card);
+ });
+}
+function openBook(id){active=books.find(b=>b.id===id);chapter=Math.min(active.progress||0,active.chapters.length-1);$('home').classList.add('hidden');$('reader').classList.remove('hidden');showChapter();window.scrollTo(0,0)}
+function showChapter(){
+ const b=active,c=b.chapters[chapter];$('bookTitle').textContent=b.title;$('bookDesc').textContent=b.description||'Глава '+(chapter+1);$('chapterTitle').textContent=c.title;$('chapterText').textContent=c.text;
+ $('toc').innerHTML='';b.chapters.forEach((item,i)=>{const btn=document.createElement('button');btn.textContent=item.title;btn.className=i===chapter?'active':'';btn.onclick=()=>{chapter=i;showChapter();window.scrollTo(0,0)};$('toc').append(btn)});
+ $('prev').disabled=chapter===0;$('next').disabled=chapter===b.chapters.length-1;$('prev').style.opacity=chapter===0?'.35':'1';$('next').style.opacity=chapter===b.chapters.length-1?'.35':'1';b.progress=chapter;persist();
+}
+function splitIntoChapters(raw){
+ const lines=raw.replace(/\r\n?/g,'\n').split('\n');
+ const heading=/^\s*(?:глава|часть|chapter)\s*(?:№\s*)?\d+\s*[:.—–-]?\s*.*$/i;
+ const result=[];let currentTitle='Начало',currentLines=[],started=false;
+ for(const line of lines){
+  if(heading.test(line.trim())){
+   if(started||currentLines.join('').trim())result.push({title:currentTitle,text:currentLines.join('\n').trim()});
+   currentTitle=line.trim();currentLines=[];started=true;
+  }else currentLines.push(line);
+ }
+ if(currentLines.join('').trim()||!result.length)result.push({title:currentTitle,text:currentLines.join('\n').trim()||raw.trim()});
+ return result.filter(c=>c.text||result.length===1);
+}
+function showModal(){$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+$('addBtn').onclick=$('heroAdd').onclick=showModal;$('cancel').onclick=closeModal;
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('text').value=await f.text();if(!$('title').value)$('title').value=f.name.replace(/\.(txt|md)$/i,'')};
+$('save').onclick=()=>{
+ const raw=$('text').value.trim();if(!raw){alert('Сначала выбери TXT-файл или вставь текст.');return}
+ const chapters=splitIntoChapters(raw);const title=$('title').value.trim()||'Без названия';
+ books.unshift({id:Date.now().toString(),title,description:$('description').value.trim(),chapters,progress:0});
+ persist();render();closeModal();$('title').value='';$('description').value='';$('text').value='';$('file').value='';
+};
+$('back').onclick=()=>{$('reader').classList.add('hidden');$('home').classList.remove('hidden');render();window.scrollTo(0,0)};
+$('prev').onclick=()=>{if(chapter>0){chapter--;showChapter();window.scrollTo(0,0)}};
+$('next').onclick=()=>{if(chapter<active.chapters.length-1){chapter++;showChapter();window.scrollTo(0,0)}};
+$('minus').onclick=()=>{font=Math.max(15,font-1);document.documentElement.style.setProperty('--size',font+'px')};
+$('plus').onclick=()=>{font=Math.min(29,font+1);document.documentElement.style.setProperty('--size',font+'px')};
+function theme(){document.body.classList.toggle('light');localStorage.setItem('quietReaderLight',document.body.classList.contains('light'))}
+$('themeBtn').onclick=$('readerTheme').onclick=theme;
+if(localStorage.getItem('quietReaderLight')==='true')document.body.classList.add('light');
+render();
+</script>
+</body></html>
